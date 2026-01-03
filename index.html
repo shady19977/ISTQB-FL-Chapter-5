@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISTQB CTFL v4.0 - Chapter 5: Managing the Test Activities</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin: 2rem 0 1rem;
+        }
+        
+        h3 {
+            color: var(--dark-color);
+            margin: 1.5rem 0 0.5rem;
+        }
+        
+        h4 {
+            color: var(--secondary-color);
+            margin: 1rem 0 0.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .chapter-info {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .learning-objectives {
+            background-color: #e8f4fc;
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .keywords {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--warning-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .concept-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .concept-card h4 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        .example-box {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        
+        .diagram-container {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .diagram {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        .question-section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .options {
+            margin: 0.5rem 0;
+        }
+        
+        .correct-answer {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .explanation {
+            background-color: #e8f5e9;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .references {
+            margin-top: 1.5rem;
+        }
+        
+        .references h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .references ul {
+            list-style-type: none;
+        }
+        
+        .references li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .references a {
+            color: var(--light-color);
+            text-decoration: none;
+        }
+        
+        .references a:hover {
+            text-decoration: underline;
+        }
+        
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            margin: 1.5rem 0;
+        }
+        
+        .risk-cell {
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .risk-high {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .risk-medium {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .risk-low {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .risk-matrix {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>ISTQB Certified Tester Foundation Level v4.0</h1>
+            <h2>Chapter 5: Managing the Test Activities</h2>
+            <p>Comprehensive Summary with Examples, Diagrams, and Practice Questions</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="chapter-info">
+            <h3>Chapter Overview</h3>
+            <p>Chapter 5 of the ISTQB CTFL syllabus focuses on Managing the Test Activities, covering test planning, risk management, test monitoring and control, configuration management, and defect management. This chapter is allocated 335 minutes of training time, highlighting its importance in effective test management.</p>
+            
+            <div class="learning-objectives">
+                <h4>Learning Objectives</h4>
+                <ul>
+                    <li>FL-5.1.1 (K2) Exemplify the purpose and content of a test plan</li>
+                    <li>FL-5.1.2 (K1) Recognize how a tester adds value to iteration and release planning</li>
+                    <li>FL-5.1.3 (K2) Compare and contrast entry criteria and exit criteria</li>
+                    <li>FL-5.1.4 (K3) Use estimation techniques to calculate the required test effort</li>
+                    <li>FL-5.1.5 (K3) Apply test case prioritization</li>
+                    <li>FL-5.1.6 (K1) Recall the concepts of the test pyramid</li>
+                    <li>FL-5.1.7 (K2) Summarize the testing quadrants and their relationships with test levels and test types</li>
+                    <li>FL-5.2.1 (K1) Identify risk level by using risk likelihood and risk impact</li>
+                    <li>FL-5.2.2 (K2) Distinguish between project risks and product risks</li>
+                    <li>FL-5.2.3 (K2) Explain how product risk analysis may influence thoroughness and test scope</li>
+                    <li>FL-5.2.4 (K2) Explain what measures can be taken in response to analyzed product risks</li>
+                    <li>FL-5.3.1 (K1) Recall metrics used for testing</li>
+                    <li>FL-5.3.2 (K2) Summarize the purposes, content, and audiences for test reports</li>
+                    <li>FL-5.3.3 (K2) Exemplify how to communicate the status of testing</li>
+                    <li>FL-5.4.1 (K2) Summarize how configuration management supports testing</li>
+                    <li>FL-5.5.1 (K3) Prepare a defect report</li>
+                </ul>
+            </div>
+            
+            <div class="keywords">
+                <h4>Keywords</h4>
+                <p>defect management, defect report, entry criteria, exit criteria, product risk, project risk, risk, risk analysis, risk assessment, risk control, risk identification, risk level, risk management, risk mitigation, risk monitoring, risk-based testing, test approach, test completion report, test control, test monitoring, test plan, test planning, test progress report, test pyramid, test strategy, testing quadrants</p>
+            </div>
+        </section>
+
+        <section id="test-planning">
+            <h2>5.1 Test Planning</h2>
+            <p>Test planning involves defining the test objectives and selecting an approach that best achieves these objectives within the given constraints.</p>
+            
+            <div class="section">
+                <h3>5.1.1 Purpose and Content of a Test Plan</h3>
+                <p>A test plan describes the test objectives, resources, and processes for a test project.</p>
+                
+                <h4>Purposes of a Test Plan:</h4>
+                <ul>
+                    <li>Documents the means and schedule for achieving test objectives</li>
+                    <li>Helps ensure test activities meet established criteria</li>
+                    <li>Serves as a means of communication with team members and stakeholders</li>
+                    <li>Demonstrates adherence to test policy and strategy</li>
+                </ul>
+                
+                <h4>Typical Content of a Test Plan:</h4>
+                <table>
+                    <tr>
+                        <th>Section</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Context of testing</td>
+                        <td>Test scope, objectives, test basis</td>
+                    </tr>
+                    <tr>
+                        <td>Assumptions and constraints</td>
+                        <td>Factors that may impact testing</td>
+                    </tr>
+                    <tr>
+                        <td>Stakeholders</td>
+                        <td>Roles, responsibilities, training needs</td>
+                    </tr>
+                    <tr>
+                        <td>Communication</td>
+                        <td>Forms, frequency, documentation templates</td>
+                    </tr>
+                    <tr>
+                        <td>Risk register</td>
+                        <td>Product and project risks</td>
+                    </tr>
+                    <tr>
+                        <td>Test approach</td>
+                        <td>Test levels, types, techniques, entry/exit criteria</td>
+                    </tr>
+                    <tr>
+                        <td>Budget and schedule</td>
+                        <td>Financial and timeline considerations</td>
+                    </tr>
+                </table>
+                
+                <div class="example-box">
+                    <strong>Example Test Plan Excerpt:</strong><br>
+                    <br>
+                    <strong>Test Objective:</strong> Validate that the new payment processing system handles transactions correctly and securely.<br>
+                    <strong>Test Scope:</strong> Functional testing of payment processing, security testing of transaction data.<br>
+                    <strong>Test Approach:</strong> Risk-based testing with focus on high-risk payment scenarios.<br>
+                    <strong>Entry Criteria:</strong> Test environment ready, test data available, build passed smoke tests.<br>
+                    <strong>Exit Criteria:</strong> 95% test case execution, all critical defects resolved, product owner sign-off.
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>5.1.2 Tester's Contribution to Iteration and Release Planning</h3>
+                <p>Testers add significant value to both iteration and release planning activities.</p>
+                
+                <h4>Release Planning:</h4>
+                <ul>
+                    <li>Participate in writing testable user stories and acceptance criteria</li>
+                    <li>Participate in project and quality risk analyses</li>
+                    <li>Estimate test effort associated with user stories</li>
+                    <li>Determine the test approach and plan testing for the release</li>
+                </ul>
+                
+                <h4>Iteration Planning:</h4>
+                <ul>
+                    <li>Participate in detailed risk analysis of user stories</li>
+                    <li>Determine testability of user stories</li>
+                    <li>Break down user stories into testing tasks</li>
+                    <li>Estimate test effort for all testing tasks</li>
+                    <li>Identify and refine functional and non-functional aspects</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5.1.3 Entry Criteria and Exit Criteria</h3>
+                <p>Entry criteria define preconditions for undertaking a test activity, while exit criteria define what must be achieved to declare the activity completed.</p>
+                
+                <h4>Typical Entry Criteria:</h4>
+                <ul>
+                    <li>Availability of resources (people, tools, environments, test data, budget, time)</li>
+                    <li>Availability of testware (test basis, testable requirements, user stories, test cases)</li>
+                    <li>Initial quality level of test object (e.g., all smoke tests passed)</li>
+                </ul>
+                
+                <h4>Typical Exit Criteria:</h4>
+                <ul>
+                    <li>Measures of thoroughness (achieved coverage, number of unresolved defects, defect density)</li>
+                    <li>Binary "yes/no" criteria (planned tests executed, static testing performed, all defects reported)</li>
+                    <li>Running out of time or budget (if stakeholders accept the risk)</li>
+                </ul>
+                
+                <h4>Agile Terminology:</h4>
+                <ul>
+                    <li><strong>Definition of Done:</strong> Team's objective metrics for a releasable item (exit criteria)</li>
+                    <li><strong>Definition of Ready:</strong> Criteria a user story must fulfill to start development/testing (entry criteria)</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5.1.4 Estimation Techniques</h3>
+                <p>Test effort estimation involves predicting the amount of test-related work needed to meet test objectives.</p>
+                
+                <div class="concept-grid">
+                    <div class="concept-card">
+                        <h4>Estimation Based on Ratios</h4>
+                        <p>Uses historical data to derive standard ratios for similar projects.</p>
+                        <div class="example-box">
+                            Previous project: Development:Test = 3:2<br>
+                            Current project: Development = 600 person-days<br>
+                            Test estimate = (600 / 3) × 2 = 400 person-days
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4>Extrapolation</h4>
+                        <p>Uses early measurements in the current project to estimate remaining work.</p>
+                        <div class="example-box">
+                            Last 3 iterations: 40, 45, 38 person-hours<br>
+                            Next iteration estimate = (40+45+38)/3 = 41 person-hours
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4>Wideband Delphi / Planning Poker</h4>
+                        <p>Experts make experience-based estimations iteratively until consensus.</p>
+                        <div class="example-box">
+                            Round 1: 8, 13, 5, 20<br>
+                            Round 2: 13, 13, 8, 13<br>
+                            Final estimate: 13 person-hours
+                        </div>
+                    </div>
+                    
+                    <div class="concept-card">
+                        <h4>Three-point Estimation</h4>
+                        <p>Uses optimistic (a), most likely (m), and pessimistic (b) estimates.</p>
+                        <div class="example-box">
+                            a = 6, m = 9, b = 18 person-hours<br>
+                            E = (6 + 4×9 + 18) / 6 = 10<br>
+                            SD = (18 - 6) / 6 = 2<br>
+                            Final estimate: 10±2 person-hours
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>5.1.5 Test Case Prioritization</h3>
+                <p>Test case prioritization arranges test cases in an execution schedule based on various factors.</p>
+                
+                <h4>Common Prioritization Strategies:</h4>
+                <ul>
+                    <li><strong>Risk-based:</strong> Order based on risk analysis results</li>
+                    <li><strong>Coverage-based:</strong> Order based on coverage achievement</li>
+                    <li><strong>Requirements-based:</strong> Order based on requirement priorities</li>
+                </ul>
+                
+                <h4>Additional Considerations:</h4>
+                <ul>
+                    <li>Test case dependencies may override priority order</li>
+                    <li>Resource availability constraints (tools, environments, people)</li>
+                    <li>Additional coverage prioritization: Select test cases that achieve highest additional coverage</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Test Execution Schedule Example:</strong><br>
+                    <br>
+                    1. TC-001: Login with valid credentials (High priority - blocks other tests)<br>
+                    2. TC-005: Process payment transaction (High risk)<br>
+                    3. TC-012: View transaction history (Medium priority)<br>
+                    4. TC-023: Update user profile (Low priority)<br>
+                    5. TC-031: Generate monthly report (Low priority, long execution time)
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>5.1.6 Test Pyramid</h3>
+                <p>The test pyramid is a model showing that different tests have different granularity and supports test automation and effort allocation.</p>
+                
+                <div class="diagram-container">
+                    <h4>Test Pyramid Model</h4>
+                    <svg class="diagram" width="400" height="300" viewBox="0 0 400 300">
+                        <!-- Pyramid -->
+                        <polygon points="200,50 350,250 50,250" fill="#e8f4fc" stroke="#3498db" stroke-width="2"/>
+                        
+                        <!-- Layers -->
+                        <text x="200" y="80" text-anchor="middle" fill="#2c3e50" font-weight="bold">UI Tests</text>
+                        <text x="200" y="80" text-anchor="middle" dy="15" fill="#2c3e50">(Few, Complex)</text>
+                        
+                        <text x="200" y="150" text-anchor="middle" fill="#2c3e50" font-weight="bold">Integration Tests</text>
+                        <text x="200" y="150" text-anchor="middle" dy="15" fill="#2c3e50">(Medium)</text>
+                        
+                        <text x="200" y="220" text-anchor="middle" fill="#2c3e50" font-weight="bold">Unit Tests</text>
+                        <text x="200" y="220" text-anchor="middle" dy="15" fill="#2c3e50">(Many, Simple)</text>
+                        
+                        <!-- Layer separators -->
+                        <line x1="125" y1="200" x2="275" y2="200" stroke="#3498db" stroke-width="1" stroke-dasharray="5,5"/>
+                        <line x1="150" y1="125" x2="250" y2="125" stroke="#3498db" stroke-width="1" stroke-dasharray="5,5"/>
+                    </svg>
+                </div>
+                
+                <h4>Pyramid Characteristics:</h4>
+                <ul>
+                    <li><strong>Bottom layer:</strong> Many small, isolated, fast tests checking small functionality</li>
+                    <li><strong>Middle layer:</strong> Medium number of integration tests</li>
+                    <li><strong>Top layer:</strong> Few complex, high-level, end-to-end tests checking large functionality</li>
+                    <li>Higher layers have lower test isolation and higher execution time</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5.1.7 Testing Quadrants</h3>
+                <p>Testing quadrants group test levels with appropriate test types, activities, and work products in Agile development.</p>
+                
+                <div class="diagram-container">
+                    <h4>Testing Quadrants Model</h4>
+                    <svg class="diagram" width="500" height="400" viewBox="0 0 500 400">
+                        <!-- Quadrant lines -->
+                        <line x1="250" y1="50" x2="250" y2="350" stroke="#2c3e50" stroke-width="2"/>
+                        <line x1="50" y1="200" x2="450" y2="200" stroke="#2c3e50" stroke-width="2"/>
+                        
+                        <!-- Quadrant labels -->
+                        <text x="150" y="100" text-anchor="middle" fill="#2c3e50" font-weight="bold">Q1</text>
+                        <text x="150" y="120" text-anchor="middle" fill="#2c3e50">Technology Facing</text>
+                        <text x="150" y="140" text-anchor="middle" fill="#2c3e50">Support Team</text>
+                        
+                        <text x="350" y="100" text-anchor="middle" fill="#2c3e50" font-weight="bold">Q2</text>
+                        <text x="350" y="120" text-anchor="middle" fill="#2c3e50">Business Facing</text>
+                        <text x="350" y="140" text-anchor="middle" fill="#2c3e50">Support Team</text>
+                        
+                        <text x="150" y="300" text-anchor="middle" fill="#2c3e50" font-weight="bold">Q3</text>
+                        <text x="150" y="320" text-anchor="middle" fill="#2c3e50">Business Facing</text>
+                        <text x="150" y="340" text-anchor="middle" fill="#2c3e50">Critique Product</text>
+                        
+                        <text x="350" y="300" text-anchor="middle" fill="#2c3e50" font-weight="bold">Q4</text>
+                        <text x="350" y="320" text-anchor="middle" fill="#2c3e50">Technology Facing</text>
+                        <text x="350" y="340" text-anchor="middle" fill="#2c3e50">Critique Product</text>
+                        
+                        <!-- Examples in each quadrant -->
+                        <rect x="70" y="60" width="160" height="70" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="150" y="80" text-anchor="middle" fill="#2c3e50" font-size="12">Component Tests</text>
+                        <text x="150" y="95" text-anchor="middle" fill="#2c3e50" font-size="12">Component Integration</text>
+                        <text x="150" y="110" text-anchor="middle" fill="#2c3e50" font-size="12">Automated, CI</text>
+                        
+                        <rect x="270" y="60" width="160" height="70" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1"/>
+                        <text x="350" y="80" text-anchor="middle" fill="#2c3e50" font-size="12">Functional Tests</text>
+                        <text x="350" y="95" text-anchor="middle" fill="#2c3e50" font-size="12">User Story Tests</text>
+                        <text x="350" y="110" text-anchor="middle" fill="#2c3e50" font-size="12">Examples, Prototypes</text>
+                        
+                        <rect x="70" y="230" width="160" height="70" fill="#fdebd0" stroke="#f39c12" stroke-width="1"/>
+                        <text x="150" y="250" text-anchor="middle" fill="#2c3e50" font-size="12">Exploratory Testing</text>
+                        <text x="150" y="265" text-anchor="middle" fill="#2c3e50" font-size="12">Usability Testing</text>
+                        <text x="150" y="280" text-anchor="middle" fill="#2c3e50" font-size="12">User Acceptance</text>
+                        
+                        <rect x="270" y="230" width="160" height="70" fill="#fadbd8" stroke="#e74c3c" stroke-width="1"/>
+                        <text x="350" y="250" text-anchor="middle" fill="#2c3e50" font-size="12">Performance Tests</text>
+                        <text x="350" y="265" text-anchor="middle" fill="#2c3e50" font-size="12">Security Tests</text>
+                        <text x="350" y="280" text-anchor="middle" fill="#2c3e50" font-size="12">Smoke Tests</text>
+                    </svg>
+                </div>
+                
+                <h4>Quadrant Details:</h4>
+                <ul>
+                    <li><strong>Q1 (Technology facing, support team):</strong> Component tests, component integration tests, automated, included in CI</li>
+                    <li><strong>Q2 (Business facing, support team):</strong> Functional tests, examples, user story tests, prototypes, check acceptance criteria</li>
+                    <li><strong>Q3 (Business facing, critique product):</strong> Exploratory testing, usability testing, user acceptance testing, user-oriented, often manual</li>
+                    <li><strong>Q4 (Technology facing, critique product):</strong> Performance tests, security tests, smoke tests, other non-functional tests, often automated</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="risk-management">
+            <h2>5.2 Risk Management</h2>
+            <p>Risk management allows organizations to increase the likelihood of achieving objectives and improve product quality.</p>
+            
+            <div class="section">
+                <h3>5.2.1 Risk Definition and Risk Attributes</h3>
+                <p>Risk is a potential event, hazard, threat, or situation whose occurrence causes an adverse effect.</p>
+                
+                <h4>Risk Attributes:</h4>
+                <ul>
+                    <li><strong>Risk likelihood:</strong> Probability of risk occurrence (0 < likelihood < 1)</li>
+                    <li><strong>Risk impact (harm):</strong> Consequences of risk occurrence</li>
+                    <li><strong>Risk level:</strong> Measure for the risk, determined by likelihood and impact</li>
+                </ul>
+                
+                <div class="risk-matrix">
+                    <div class="risk-cell" style="grid-column: 1; grid-row: 1;"></div>
+                    <div class="risk-cell" style="grid-column: 2; grid-row: 1;">Very Low</div>
+                    <div class="risk-cell" style="grid-column: 3; grid-row: 1;">Low</div>
+                    <div class="risk-cell" style="grid-column: 4; grid-row: 1;">Medium</div>
+                    <div class="risk-cell" style="grid-column: 5; grid-row: 1;">High</div>
+                    
+                    <div class="risk-cell" style="grid-column: 1; grid-row: 2;">Very High</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                    <div class="risk-cell risk-high">High</div>
+                    <div class="risk-cell risk-high">High</div>
+                    <div class="risk-cell risk-high">Very High</div>
+                    
+                    <div class="risk-cell" style="grid-column: 1; grid-row: 3;">High</div>
+                    <div class="risk-cell risk-low">Low</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                    <div class="risk-cell risk-high">High</div>
+                    <div class="risk-cell risk-high">High</div>
+                    
+                    <div class="risk-cell" style="grid-column: 1; grid-row: 4;">Medium</div>
+                    <div class="risk-cell risk-low">Low</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                    <div class="risk-cell risk-high">High</div>
+                    
+                    <div class="risk-cell" style="grid-column: 1; grid-row: 5;">Low</div>
+                    <div class="risk-cell risk-low">Very Low</div>
+                    <div class="risk-cell risk-low">Low</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                    
+                    <div class="risk-cell" style="grid-column: 1; grid-row: 6;">Very Low</div>
+                    <div class="risk-cell risk-low">Very Low</div>
+                    <div class="risk-cell risk-low">Very Low</div>
+                    <div class="risk-cell risk-low">Low</div>
+                    <div class="risk-cell risk-medium">Medium</div>
+                </div>
+                <p style="text-align: center; font-style: italic;">Risk Matrix: Impact (columns) vs Likelihood (rows)</p>
+            </div>
+            
+            <div class="section">
+                <h3>5.2.2 Project Risks and Product Risks</h3>
+                
+                <h4>Project Risks:</h4>
+                <p>Related to the management and control of the project.</p>
+                <ul>
+                    <li><strong>Organizational:</strong> Delays in deliveries, inaccurate estimates, cost cutting</li>
+                    <li><strong>People:</strong> Insufficient skills, conflicts, communication problems, staff shortage</li>
+                    <li><strong>Technical:</strong> Scope creep, poor tool support</li>
+                    <li><strong>Supplier:</strong> Third-party delivery failure, bankruptcy of supporting company</li>
+                </ul>
+                
+                <h4>Product Risks:</h4>
+                <p>Related to the product quality characteristics.</p>
+                <ul>
+                    <li>Missing or wrong functionality, incorrect calculations</li>
+                    <li>Runtime errors, poor architecture, inefficient algorithms</li>
+                    <li>Inadequate response time, poor user experience</li>
+                    <li>Security vulnerabilities</li>
+                </ul>
+                
+                <h4>Consequences of Product Risks:</h4>
+                <ul>
+                    <li>User dissatisfaction, loss of revenue, trust, reputation</li>
+                    <li>Damage to third parties, high maintenance costs</li>
+                    <li>Criminal penalties, physical damage, injuries or death (in extreme cases)</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5.2.3 Product Risk Analysis</h3>
+                <p>Product risk analysis provides awareness of product risk to focus test effort in a way that minimizes residual risk.</p>
+                
+                <h4>Risk Analysis Activities:</h4>
+                <ul>
+                    <li><strong>Risk identification:</strong> Generating a comprehensive list of risks using brainstorming, workshops, interviews, cause-effect diagrams</li>
+                    <li><strong>Risk assessment:</strong> Categorization, determining likelihood, impact, level, prioritization, proposing handling methods</li>
+                </ul>
+                
+                <h4>Risk Assessment Approaches:</h4>
+                <ul>
+                    <li><strong>Quantitative:</strong> Risk level = Likelihood × Impact</li>
+                    <li><strong>Qualitative:</strong> Using risk matrix to determine risk level</li>
+                </ul>
+                
+                <h4>How Risk Analysis Influences Testing:</h4>
+                <ul>
+                    <li>Determines test scope, test levels, and test types</li>
+                    <li>Determines test techniques and coverage to be achieved</li>
+                    <li>Estimates test effort required for each task</li>
+                    <li>Prioritizes testing to find critical defects early</li>
+                    <li>Determines if additional activities beyond testing could reduce risk</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5.2.4 Product Risk Control</h3>
+                <p>Product risk control comprises all measures taken in response to identified and assessed product risks.</p>
+                
+                <h4>Risk Control Activities:</h4>
+                <ul>
+                    <li><strong>Risk mitigation:</strong> Implementing actions to reduce risk level</li>
+                    <li><strong>Risk monitoring:</strong> Ensuring mitigation actions are effective, obtaining further information, identifying emerging risks</li>
+                </ul>
+                
+                <h4>Response Options to Risk:</h4>
+                <ul>
+                    <li><strong>Risk mitigation by testing:</strong> Selecting appropriate testers, independence level, techniques, coverage, types</li>
+                    <li><strong>Risk acceptance:</strong> Acknowledging the risk without taking specific action</li>
+                    <li><strong>Risk transfer:</strong> Shifting the risk to another party (e.g., insurance)</li>
+                    <li><strong>Contingency plan:</strong> Preparing specific actions if the risk occurs</li>
+                </ul>
+                
+                <h4>Risk-based Testing:</h4>
+                <p>Test approach where test activities are selected, prioritized, and managed based on risk analysis and control.</p>
+            </div>
+        </section>
+
+        <section id="test-monitoring-control-completion">
+            <h2>5.3 Test Monitoring, Test Control and Test Completion</h2>
+            
+            <div class="section">
+                <h3>5.3.1 Metrics Used in Testing</h3>
+                <p>Test metrics are gathered to show progress against plans, current quality, and effectiveness of test activities.</p>
+                
+                <h4>Common Test Metrics:</h4>
+                <ul>
+                    <li><strong>Project progress:</strong> Task completion, resource usage, test effort</li>
+                    <li><strong>Test progress:</strong> Test case implementation, environment preparation, tests run/not run, passed/failed</li>
+                    <li><strong>Product quality:</strong> Availability, response time, mean time to failure</li>
+                    <li><strong>Defect metrics:</strong> Number and priorities of defects found/fixed, defect density, defect detection percentage</li>
+                    <li><strong>Risk metrics:</strong> Residual risk level</li>
+                    <li><strong>Coverage metrics:</strong> Requirements coverage, code coverage</li>
+                    <li><strong>Cost metrics:</strong> Cost of testing, organizational cost of quality</li>
+                </ul>
+                
+                <div class="example-box">
+                    <strong>Example Test Metrics Dashboard:</strong><br>
+                    <br>
+                    - Test Cases: 85% executed (340/400)<br>
+                    - Pass Rate: 92% (313/340)<br>
+                    - Defects: 47 found, 32 fixed, 15 open<br>
+                    - Critical Defects: 3 open, 8 fixed<br>
+                    - Requirements Coverage: 95%<br>
+                    - Test Environment: Ready<br>
+                    - Schedule: 2 days behind
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>5.3.2 Purpose, Content and Audience for Test Reports</h3>
+                
+                <h4>Test Progress Reports:</h4>
+                <p>Support ongoing test control, generated regularly (daily, weekly).</p>
+                <ul>
+                    <li>Testing period</li>
+                    <li>Test progress (ahead/behind schedule), notable deviations</li>
+                    <li>Impediments and workarounds</li>
+                    <li>Test metrics</li>
+                    <li>New and changed risks</li>
+                    <li>Testing planned for next period</li>
+                </ul>
+                
+                <h4>Test Completion Reports:</h4>
+                <p>Summarize specific test activity, prepared during test completion.</p>
+                <ul>
+                    <li>Test summary</li>
+                    <li>Testing and product quality evaluation</li>
+                    <li>Deviations from test plan</li>
+                    <li>Testing impediments and workarounds</li>
+                    <li>Test metrics</li>
+                    <li>Unmitigated risks, defects not fixed</li>
+                    <li>Lessons learned</li>
+                </ul>
+                
+                <h4>Audience Considerations:</h4>
+                <ul>
+                    <li>Different stakeholders require different information</li>
+                    <li>Influences formality and frequency of reporting</li>
+                    <li>Team communication: Frequent and informal</li>
+                    <li>External stakeholders: Formal, following templates</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>5.3.3 Communicating the Status of Testing</h3>
+                <p>Communication methods vary based on test management concerns, organizational strategies, and team structure.</p>
+                
+                <h4>Communication Options:</h4>
+                <ul>
+                    <li><strong>Verbal communication:</strong> With team members and stakeholders</li>
+                    <li><strong>Dashboards:</strong> CI/CD dashboards, task boards, burn-down charts</li>
+                    <li><strong>Electronic communication:</strong> Email, chat</li>
+                    <li><strong>Online documentation:</strong> Wikis, shared documents</li>
+                    <li><strong>Formal test reports:</strong> Following established templates</li>
+                </ul>
+                
+                <h4>Considerations:</h4>
+                <ul>
+                    <li>Formal communication may be more appropriate for distributed teams</li>
+                    <li>Different stakeholders interested in different information</li>
+                    <li>Communication should be tailored accordingly</li>
+                </ul>
+                
+                <div class="diagram-container">
+                    <h4>Test Monitoring and Control Cycle</h4>
+                    <svg class="diagram" width="400" height="400" viewBox="0 0 400 400">
+                        <!-- Cycle -->
+                        <circle cx="200" cy="200" r="150" fill="none" stroke="#3498db" stroke-width="2"/>
+                        
+                        <!-- Steps -->
+                        <rect x="200" y="50" width="120" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="260" y="75" text-anchor="middle" fill="#2c3e50">Plan</text>
+                        
+                        <rect x="350" y="150" width="120" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="410" y="175" text-anchor="middle" fill="#2c3e50">Monitor</text>
+                        
+                        <rect x="300" y="300" width="120" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="360" y="325" text-anchor="middle" fill="#2c3e50">Control</text>
+                        
+                        <rect x="50" y="300" width="120" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="110" y="325" text-anchor="middle" fill="#2c3e50">Complete</text>
+                        
+                        <rect x="0" y="150" width="120" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="60" y="175" text-anchor="middle" fill="#2c3e50">Report</text>
+                        
+                        <!-- Arrows -->
+                        <path d="M260,90 Q280,100 300,110 L340,130 L335,140 L320,125 Q300,115 280,105 Z" fill="#3498db"/>
+                        <path d="M410,190 Q430,200 450,210 L420,250 L410,240 L430,230 Q410,220 390,210 Z" fill="#3498db"/>
+                        <path d="M360,340 Q340,350 320,360 L280,380 L285,390 L300,375 Q320,365 340,355 Z" fill="#3498db"/>
+                        <path d="M110,340 Q90,350 70,360 L30,380 L35,390 L50,375 Q70,365 90,355 Z" fill="#3498db"/>
+                        <path d="M60,190 Q40,200 20,210 L50,250 L60,240 L40,230 Q60,220 80,210 Z" fill="#3498db"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section id="configuration-management">
+            <h2>5.4 Configuration Management</h2>
+            
+            <div class="section">
+                <h3>5.4.1 How Configuration Management Supports Testing</h3>
+                <p>Configuration management (CM) provides discipline for identifying, controlling, and tracking test work products.</p>
+                
+                <h4>CM Activities for Testing:</h4>
+                <ul>
+                    <li>Identifying configuration items (test plans, test cases, test scripts, test results, etc.)</li>
+                    <li>Controlling and tracking changes to configuration items</li>
+                    <li>Recording relationships between configuration items</li>
+                    <li>Establishing baselines (approved versions)</li>
+                    <li>Enabling reversion to previous baselines to reproduce test results</li>
+                </ul>
+                
+                <h4>CM Ensures:</h4>
+                <ul>
+                    <li>All configuration items are uniquely identified, version controlled, and tracked</li>
+                    <li>Traceability can be maintained throughout the test process</li>
+                    <li>All documentation and software items are unambiguously referenced in testware</li>
+                </ul>
+                
+                <h4>CM in DevOps:</h4>
+                <p>Continuous integration, delivery, and deployment typically include automated CM as part of the DevOps pipeline.</p>
+                
+                <div class="example-box">
+                    <strong>Configuration Items in Testing:</strong><br>
+                    <br>
+                    - Test Plan v1.2<br>
+                    - Test Cases v2.1<br>
+                    - Test Scripts v3.0<br>
+                    - Test Data Set A v1.5<br>
+                    - Test Environment Configuration v4.2<br>
+                    - Test Results from Execution #15<br>
+                    - Defect Reports (linked to specific test runs)
+                </div>
+            </div>
+        </section>
+
+        <section id="defect-management">
+            <h2>5.5 Defect Management</h2>
+            
+            <div class="section">
+                <h3>5.5.1 Preparing a Defect Report</h3>
+                <p>Since finding defects is a major test objective, an established defect management process is essential.</p>
+                
+                <h4>Defect Management Process:</h4>
+                <ul>
+                    <li>Workflow for handling defects from discovery to closure</li>
+                    <li>Rules for defect classification</li>
+                    <li>Applies to anomalies found during any SDLC phase</li>
+                    <li>Should handle defects from static testing similarly</li>
+                </ul>
+                
+                <h4>Objectives of Defect Reports:</h4>
+                <ul>
+                    <li>Provide sufficient information to resolve the issue</li>
+                    <li>Provide means of tracking work product quality</li>
+                    <li>Provide ideas for improvement of development and test processes</li>
+                </ul>
+                
+                <h4>Typical Defect Report Content:</h4>
+                <table>
+                    <tr>
+                        <th>Field</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>Unique identifier</td>
+                        <td>Automatically generated ID</td>
+                    </tr>
+                    <tr>
+                        <td>Title/summary</td>
+                        <td>Brief description of the anomaly</td>
+                    </tr>
+                    <tr>
+                        <td>Date, organization, author</td>
+                        <td>When and by whom reported</td>
+                    </tr>
+                    <tr>
+                        <td>Test object and environment</td>
+                        <td>What was tested and where</td>
+                    </tr>
+                    <tr>
+                        <td>Context</td>
+                        <td>Test case, activity, SDLC phase, technique used</td>
+                    </tr>
+                    <tr>
+                        <td>Failure description</td>
+                        <td>Steps to reproduce, test logs, screenshots</td>
+                    </tr>
+                    <tr>
+                        <td>Expected/actual results</td>
+                        <td>What should happen vs what actually happened</td>
+                    </tr>
+                    <tr>
+                        <td>Severity</td>
+                        <td>Degree of impact on stakeholders</td>
+                    </tr>
+                    <tr>
+                        <td>Priority</td>
+                        <td>Urgency to fix</td>
+                    </tr>
+                    <tr>
+                        <td>Status</td>
+                        <td>Open, deferred, duplicate, fixed, closed, rejected</td>
+                    </tr>
+                    <tr>
+                        <td>References</td>
+                        <td>Link to test case, requirements</td>
+                    </tr>
+                </table>
+                
+                <div class="example-box">
+                    <strong>Example Defect Report:</strong><br>
+                    <br>
+                    <strong>ID:</strong> DEF-2023-047<br>
+                    <strong>Title:</strong> Application crashes when entering special characters in name field<br>
+                    <strong>Date:</strong> 2023-10-15 | <strong>Author:</strong> John Doe (Tester)<br>
+                    <strong>Test Object:</strong> User Registration Module v2.1<br>
+                    <strong>Test Environment:</strong> Test Server #3, Windows 10, Chrome 115<br>
+                    <strong>Context:</strong> TC-015 (User Registration), System Testing<br>
+                    <strong>Steps to Reproduce:</strong><br>
+                    1. Navigate to User Registration page<br>
+                    2. Enter "Test@User" in Name field<br>
+                    3. Click Submit button<br>
+                    <strong>Expected Result:</strong> User registration successful<br>
+                    <strong>Actual Result:</strong> Application crashes with error message<br>
+                    <strong>Severity:</strong> High | <strong>Priority:</strong> High<br>
+                    <strong>Status:</strong> Open | <strong>References:</strong> REQ-012, TC-015
+                </div>
+                
+                <div class="diagram-container">
+                    <h4>Defect Lifecycle</h4>
+                    <svg class="diagram" width="600" height="200" viewBox="0 0 600 200">
+                        <!-- States -->
+                        <rect x="50" y="80" width="80" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="90" y="105" text-anchor="middle" fill="#2c3e50">New</text>
+                        
+                        <rect x="150" y="80" width="80" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="190" y="105" text-anchor="middle" fill="#2c3e50">Assigned</text>
+                        
+                        <rect x="250" y="80" width="80" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="290" y="105" text-anchor="middle" fill="#2c3e50">In Progress</text>
+                        
+                        <rect x="350" y="80" width="80" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="390" y="105" text-anchor="middle" fill="#2c3e50">Fixed</text>
+                        
+                        <rect x="450" y="80" width="80" height="40" rx="5" fill="#e8f4fc" stroke="#3498db" stroke-width="1"/>
+                        <text x="490" y="105" text-anchor="middle" fill="#2c3e50">Verified</text>
+                        
+                        <rect x="50" y="150" width="80" height="40" rx="5" fill="#fadbd8" stroke="#e74c3c" stroke-width="1"/>
+                        <text x="90" y="175" text-anchor="middle" fill="#2c3e50">Rejected</text>
+                        
+                        <rect x="150" y="150" width="80" height="40" rx="5" fill="#fadbd8" stroke="#e74c3c" stroke-width="1"/>
+                        <text x="190" y="175" text-anchor="middle" fill="#2c3e50">Duplicate</text>
+                        
+                        <rect x="250" y="150" width="80" height="40" rx="5" fill="#fadbd8" stroke="#e74c3c" stroke-width="1"/>
+                        <text x="290" y="175" text-anchor="middle" fill="#2c3e50">Deferred</text>
+                        
+                        <rect x="450" y="150" width="80" height="40" rx="5" fill="#d5f5e3" stroke="#2ecc71" stroke-width="1"/>
+                        <text x="490" y="175" text-anchor="middle" fill="#2c3e50">Closed</text>
+                        
+                        <!-- Transitions -->
+                        <path d="M130,100 L150,100" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M230,100 L250,100" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M330,100 L350,100" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M430,100 L450,100" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        
+                        <!-- Alternative paths -->
+                        <path d="M90,120 L90,150" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M190,120 L190,150" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M290,120 L290,150" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        
+                        <path d="M90,170 L130,170 L130,190 L450,190 L450,170" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M190,170 L210,170 L210,190 L450,190" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                        <path d="M290,170 L310,170 L310,190 L450,190" stroke="#2c3e50" stroke-width="2" fill="none"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="question-section">
+            <h2>Practice Questions</h2>
+            
+            <div class="question">
+                <p class="question-text">Question #31 (1 Point): Which TWO of the following options are the exit criteria for testing a system?</p>
+                <div class="options">
+                    <p>a) Test environment readiness</p>
+                    <p>b) The ability to log in to the test object by the tester</p>
+                    <p class="correct-answer">c) Estimated defect density is reached</p>
+                    <p>d) Requirements are translated into given/when/then format</p>
+                    <p class="correct-answer">e) Regression tests are automated</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> Exit criteria define what must be achieved to complete testing. Defect density targets and test automation completion are common exit criteria. Test environment readiness and login ability are entry criteria, while requirement formatting is part of test preparation.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #32 (1 Point): Your team uses the three-point estimation technique to estimate the test effort for a new high-risk feature. The following estimates were made: Most optimistic estimation: 2 person-hours; Most likely estimation: 11 person-hours; Most pessimistic estimation: 14 person-hours. What is the final estimate?</p>
+                <div class="options">
+                    <p>a) 9 person-hours</p>
+                    <p>b) 14 person-hours</p>
+                    <p>c) 11 person-hours</p>
+                    <p class="correct-answer">d) 10 person-hours</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> Using the three-point estimation formula: E = (a + 4m + b) / 6 = (2 + 4×11 + 14) / 6 = (2 + 44 + 14) / 6 = 60 / 6 = 10 person-hours.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #33 (1 Point): You are testing a mobile application that allows users to find a nearby restaurant. Consider the test cases with priorities and dependencies. Which test case should be executed as the third one?</p>
+                <div class="options">
+                    <p class="correct-answer">a) TC 003</p>
+                    <p>b) TC 005</p>
+                    <p>c) TC 002</p>
+                    <p>d) TC 001</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> Based on dependencies: TC 001 (no dependency) should be first, then TC 002 (depends on TC 001), then TC 003 (depends on TC 002, priority 1) should be third before TC 004 (priority 2) and TC 005 (priority 3).</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #35 (1 Point): During a risk analysis, a risk was identified: "Response time is too long to generate a report" with medium likelihood and high impact. The response includes performance testing and alpha/beta testing. What measure is proposed?</p>
+                <div class="options">
+                    <p>a) Risk acceptance</p>
+                    <p>b) Contingency plan</p>
+                    <p class="correct-answer">c) Risk mitigation</p>
+                    <p>d) Risk transfer</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> The proposed actions (performance testing, alpha/beta testing) are aimed at reducing the risk level, which is risk mitigation. Risk acceptance would involve no action, risk transfer would shift responsibility, and a contingency plan would prepare for when the risk occurs.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #36 (1 Point): Which work product can be used by an agile team to show the amount of work completed and remaining for a given iteration?</p>
+                <div class="options">
+                    <p>a) Acceptance criteria</p>
+                    <p>b) Defect report</p>
+                    <p>c) Test completion report</p>
+                    <p class="correct-answer">d) Burndown chart</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> A burndown chart visually represents work completed versus work remaining over time, making it ideal for tracking iteration progress in Agile teams.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #37 (1 Point): You need to update an automated test script to align with a new requirement. Which process indicates creating a new version in the test repository?</p>
+                <div class="options">
+                    <p>a) Traceability management</p>
+                    <p>b) Maintenance testing</p>
+                    <p class="correct-answer">c) Configuration management</p>
+                    <p>d) Requirements engineering</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> Configuration management handles version control of test artifacts, including test scripts, ensuring proper tracking of changes and maintaining the integrity of testware.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #38 (1 Point): A defect report was rejected by developers stating the anomaly is not reproducible. What critical information is missing from the report?</p>
+                <div class="options">
+                    <p class="correct-answer">a) Expected result and actual result</p>
+                    <p>b) References and defect status</p>
+                    <p>c) Test environment and test item</p>
+                    <p>d) Priority and severity</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> Without clear expected and actual results, developers cannot understand what should have happened versus what actually happened, making it difficult to reproduce and fix the issue.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Question #40 (1 Point): Which item correctly identifies a potential risk of performing test automation?</p>
+                <div class="options">
+                    <p>a) It may introduce unknown regressions in production</p>
+                    <p class="correct-answer">b) Sufficient efforts to maintain testware may not be properly allocated</p>
+                    <p>c) Testing tools and associated testware may not be sufficiently relied upon</p>
+                    <p>d) It may reduce the time allocated for manual testing</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> A significant risk of test automation is underestimating the maintenance effort required for test scripts, which can lead to outdated or broken automation that provides false confidence.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Additional Question: In risk-based testing, how are test activities prioritized?</p>
+                <div class="options">
+                    <p>a) Based on the sequence of requirements in the specification</p>
+                    <p class="correct-answer">b) Based on the level of risk associated with each feature</p>
+                    <p>c) Based on the complexity of test case implementation</p>
+                    <p>d) Based on the availability of test environments</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> Risk-based testing prioritizes test activities according to the risk level of features, ensuring that high-risk areas receive more testing attention to minimize overall product risk.</p>
+                </div>
+            </div>
+            
+            <div class="question">
+                <p class="question-text">Additional Question: What is the primary purpose of a test completion report?</p>
+                <div class="options">
+                    <p>a) To provide daily status updates to the development team</p>
+                    <p>b) To track the progress of individual testers</p>
+                    <p class="correct-answer">c) To summarize test activities and outcomes for a completed test cycle</p>
+                    <p>d) To request additional resources for testing</p>
+                </div>
+                <div class="explanation">
+                    <p><strong>Explanation:</strong> A test completion report provides a comprehensive summary of testing activities, results, and lessons learned at the conclusion of a test cycle, project, or phase.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>References and Trusted Sources</h3>
+            <div class="references">
+                <ul>
+                    <li><a href="https://www.istqb.org" target="_blank">ISTQB Official Website</a></li>
+                    <li><a href="https://www.softwaretestinghelp.com" target="_blank">Software Testing Help</a></li>
+                    <li><a href="https://www.guru99.com" target="_blank">Guru99 Software Testing</a></li>
+                    <li><a href="https://www.tutorialspoint.com/software_testing" target="_blank">TutorialsPoint Software Testing</a></li>
+                    <li><a href="https://www.softwaretestingmaterial.com" target="_blank">Software Testing Material</a></li>
+                    <li><a href="https://www.stickyminds.com" target="_blank">StickyMinds</a></li>
+                    <li><a href="https://www.ministryoftesting.com" target="_blank">Ministry of Testing</a></li>
+                    <li><a href="https://www.testingexcellence.com" target="_blank">Testing Excellence</a></li>
+                </ul>
+            </div>
+            <p>This comprehensive summary is based on the ISTQB CTFL v4.0 Syllabus and incorporates additional explanations and examples from trusted software testing resources.</p>
+        </div>
+    </footer>
+</body>
+</html>
